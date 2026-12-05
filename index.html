@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SS Real Estate &amp; Marketing — Vehari | Plots &amp; Property</title>
+<meta name="description" content="SS Real Estate & Marketing, Vehari. Residential and commercial plots in Vehari. First draft website by Shah Nawaz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.cdnfonts.com/css/jameel-noori-nastaleeq" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0A1F44; --navy2:#12294F; --gold:#C9A227; --gold-soft:#F5EED3;
+    --ink:#1B2432; --muted:#5A6472; --line:#E7E2D6; --bg:#FFFFFF; --soft:#F7F5EF;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  .urdu{font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  /* top bar */
+  .topbar{background:var(--navy);color:#fff;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+  .topbar .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:9px;padding-bottom:9px;gap:12px;flex-wrap:wrap}
+  .topbar .draft{background:var(--gold);color:var(--navy);font-weight:700;padding:2px 10px;border-radius:20px;letter-spacing:.08em}
+  .topbar a{border-bottom:1px solid rgba(255,255,255,.4)}
+  /* header */
+  header{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:20}
+  header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:16px;padding-bottom:16px;gap:16px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:14px}
+  .mark{width:52px;height:52px;border-radius:12px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:700;font-size:22px;letter-spacing:.02em;border:2px solid var(--gold)}
+  .brand b{font-family:'Playfair Display',serif;font-size:21px;color:var(--navy);display:block;line-height:1.15}
+  .brand span{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  nav{display:flex;gap:22px;font-size:14px;font-weight:600;color:var(--navy)}
+  nav a:hover{color:var(--gold)}
+  .btn{display:inline-block;background:var(--navy);color:#fff;font-weight:600;font-size:15px;padding:12px 22px;border-radius:8px;border:1px solid var(--navy)}
+  .btn.gold{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+  .btn.ghost{background:#fff;color:var(--navy)}
+  .btn:hover{opacity:.92}
+  /* hero */
+  .hero{background:linear-gradient(180deg,#FDFCF8 0%,#FFFFFF 100%);padding:64px 0 56px;border-bottom:1px solid var(--line)}
+  .eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700}
+  .hero h1{font-family:'Playfair Display',serif;font-size:52px;line-height:1.08;color:var(--navy);margin:14px 0 16px;max-width:640px}
+  .hero h1 em{font-style:italic;color:var(--gold)}
+  .hero p.lede{font-size:18px;color:var(--muted);max-width:620px}
+  .hero .urdu-line{font-size:22px;color:var(--navy);margin-top:14px}
+  .cta-row{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+  .trust{display:flex;gap:28px;margin-top:36px;flex-wrap:wrap}
+  .trust div b{font-family:'Playfair Display',serif;font-size:24px;color:var(--navy);display:block}
+  .trust div span{font-size:13px;color:var(--muted)}
+  /* sections */
+  section{padding:56px 0}
+  .soft{background:var(--soft)}
+  h2{font-family:'Playfair Display',serif;font-size:36px;color:var(--navy);line-height:1.15}
+  .sub{color:var(--muted);margin-top:10px;max-width:640px}
+  .rule{width:56px;height:3px;background:var(--gold);margin:16px 0 0}
+  /* listings */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:32px}
+  .card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+  .card .art{height:120px;background:linear-gradient(135deg,var(--navy) 0%,#1B3A6B 60%,#274b82 100%);display:flex;align-items:flex-end;padding:18px;position:relative}
+  .card .art::after{content:"";position:absolute;right:18px;top:16px;width:74px;height:74px;border:1px solid rgba(255,255,255,.35);border-radius:50%}
+  .card .art .size{font-family:'Playfair Display',serif;font-size:30px;color:#fff;line-height:1}
+  .card .art .size small{font-size:15px;color:var(--gold);font-family:'Inter',sans-serif;font-weight:600;letter-spacing:.06em}
+  .card .body{padding:20px 20px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .tag{align-self:flex-start;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--navy);background:var(--gold-soft);border:1px solid #EADFAE;padding:4px 10px;border-radius:20px}
+  .card h3{font-family:'Playfair Display',serif;font-size:22px;color:var(--navy)}
+  .card p{font-size:14.5px;color:var(--muted)}
+  .price-row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+  .price-row b{color:var(--navy);font-size:15px}
+  .price-row a{color:var(--gold);font-weight:700;font-size:14px}
+  .note{font-size:13.5px;color:var(--muted);margin-top:18px}
+  /* services */
+  .svc{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:32px}
+  .svc .item{border:1px solid var(--line);border-radius:14px;padding:24px;background:#fff}
+  .svc .num{font-family:'Playfair Display',serif;font-size:15px;color:var(--gold);font-weight:700}
+  .svc h3{font-family:'Playfair Display',serif;font-size:20px;color:var(--navy);margin:8px 0 6px}
+  .svc p{font-size:14.5px;color:var(--muted)}
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:32px;counter-reset:step}
+  .step{border-top:3px solid var(--gold);padding-top:18px}
+  .step b{font-family:'Playfair Display',serif;font-size:19px;color:var(--navy);display:block;margin-bottom:6px}
+  .step p{font-size:14.5px;color:var(--muted)}
+  /* contact */
+  .contact-box{background:var(--navy);border-radius:16px;color:#fff;padding:36px;display:grid;grid-template-columns:1.2fr .8fr;gap:28px}
+  .contact-box h2{color:#fff}
+  .contact-box p{color:rgba(255,255,255,.82);margin-top:10px}
+  .contact-box .lines{margin-top:18px;font-size:15px;line-height:2}
+  .contact-box .lines b{color:var(--gold)}
+  .contact-box .cta{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:12px;justify-content:center}
+  .contact-box .cta .btn{width:100%;text-align:center}
+  footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:13.5px}
+  footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  @media(max-width:760px){
+    .hero h1{font-size:36px}
+    h2{font-size:28px}
+    .grid,.svc,.steps{grid-template-columns:1fr}
+    .contact-box{grid-template-columns:1fr;padding:26px}
+    nav{display:none}
+    section{padding:42px 0}
+  }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <span>SS Real Estate &amp; Marketing &nbsp;·&nbsp; Vehari</span>
+    <span><span class="draft">First Draft</span>&nbsp;&nbsp;<a href="https://wa.me/923007781422">0300 7781422</a></span>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <div class="mark">SS</div>
+      <div><b>SS Real Estate &amp; Marketing</b><span>Vehari · Plots &amp; Property</span></div>
+    </div>
+    <nav>
+      <a href="#listings">Listings</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn" href="https://wa.me/923007781422">WhatsApp Us</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Vehari · Main Burewala Road</div>
+    <h1>Plots and property in Vehari, <em>with complete trust.</em></h1>
+    <p class="lede">SS Real Estate &amp; Marketing helps buyers find the right residential and commercial plots in Vehari — clear locations, honest guidance, and direct contact with the owner, Mian Sajid Manzoor.</p>
+    <p class="urdu-line urdu">وہاڑی میں پلاٹ اور پراپرٹی، مکمل اعتماد کے ساتھ</p>
+    <div class="cta-row">
+      <a class="btn gold" href="#listings">See Available Plots</a>
+      <a class="btn ghost" href="https://wa.me/923007781422">Ask on WhatsApp</a>
+    </div>
+    <div class="trust">
+      <div><b>3,000+</b><span>Facebook followers</span></div>
+      <div><b>4</b><span>Plots listed now</span></div>
+      <div><b>1</b><span>Direct owner contact</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="listings">
+  <div class="wrap">
+    <h2>Available plots</h2>
+    <div class="rule"></div>
+    <p class="sub">Four plots available right now in Vehari. Prices are shared on contact — message on WhatsApp for the latest demand of any plot.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="art"><div class="size">1 Acre <small>· Residential Plot</small></div></div>
+        <div class="body">
+          <span class="tag">Residential</span>
+          <h3>1 Acre Plot — Grand City</h3>
+          <p>Large residential plot near Grand City, Luddan Road, Vehari. Suitable for a house or long term investment.</p>
+          <div class="price-row"><b>Price on Call</b><a href="https://wa.me/923007781422">Ask Price →</a></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="art"><div class="size">10 Kanal <small>· Plot</small></div></div>
+        <div class="body">
+          <span class="tag">Investment</span>
+          <h3>10 Kanal Plot — 45 W Road</h3>
+          <p>Spacious plot on 45 W Road, Vehari, offered at an investor friendly price. Good option for buyers looking at value and growth.</p>
+          <div class="price-row"><b>Price on Call</b><a href="https://wa.me/923007781422">Ask Price →</a></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="art"><div class="size">2 × 5 Marla <small>· Residential Plots</small></div></div>
+        <div class="body">
+          <span class="tag">Residential</span>
+          <h3>Two 5 Marla Plots — VIP Block, Defense View</h3>
+          <p>Two 5 marla residential plots in VIP Block, Defense View, Vehari. A ready choice for a family home in a settled block.</p>
+          <div class="price-row"><b>Price on Call</b><a href="https://wa.me/923007781422">Ask Price →</a></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="art"><div class="size">2 Kanal <small>· Commercial Plot</small></div></div>
+        <div class="body">
+          <span class="tag">Commercial</span>
+          <h3>2 Kanal Commercial Plot — Main Burewala Road</h3>
+          <p>Commercial plot on Main Burewala Road, Vehari, reasonably priced. Strong frontage for shops or a commercial project.</p>
+          <div class="price-row"><b>Price on Call</b><a href="https://wa.me/923007781422">Ask Price →</a></div>
+        </div>
+      </div>
+    </div>
+    <p class="note">New plots are added as they come in. If you are looking for a different size or location in Vehari, message us — we will guide you to what is available.</p>
+  </div>
+</section>
+
+<section id="services" class="soft">
+  <div class="wrap">
+    <h2>What we do</h2>
+    <div class="rule"></div>
+    <p class="sub">Straightforward property dealing in Vehari — no confusion, no hidden detail.</p>
+    <div class="svc">
+      <div class="item">
+        <div class="num">01</div>
+        <h3>Residential Plots</h3>
+        <p>Residential plots across Vehari — from 5 marla family plots to large acre sized options — with clear locations and honest demand.</p>
+      </div>
+      <div class="item">
+        <div class="num">02</div>
+        <h3>Commercial Plots</h3>
+        <p>Commercial plots on main roads of Vehari for shops and business use, with frontage and location explained before you visit.</p>
+      </div>
+      <div class="item">
+        <div class="num">03</div>
+        <h3>Sales &amp; Marketing</h3>
+        <p>Complete sales and marketing of property in Vehari. Owners can list with us; buyers get direct guidance from the owner himself.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>How it works</h2>
+    <div class="rule"></div>
+    <div class="steps">
+      <div class="step"><b>1 · Choose a plot</b><p>Look through the plots above and note the one that fits your need and budget.</p></div>
+      <div class="step"><b>2 · Message on WhatsApp</b><p>Ask the price and details on WhatsApp. You speak directly with Mian Sajid Manzoor, the owner.</p></div>
+      <div class="step"><b>3 · Visit and decide</b><p>Visit the plot, see the location yourself, and decide with complete information.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:0">
+  <div class="wrap">
+    <div class="contact-box">
+      <div>
+        <h2>Visit the office or message us</h2>
+        <p>SS Real Estate &amp; Marketing, Vehari. Walk in during working hours or message on WhatsApp any time.</p>
+        <div class="lines">
+          <div><b>Owner:</b> Mian Sajid Manzoor</div>
+          <div><b>Phone / WhatsApp:</b> 0300 7781422</div>
+          <div><b>Office:</b> Near Lucky Flour Mills, Main Burewala Road, Vehari</div>
+          <div><b>Facebook:</b> S S Marketing Vehari</div>
+        </div>
+      </div>
+      <div class="cta">
+        <a class="btn gold" href="https://wa.me/923007781422">Message on WhatsApp</a>
+        <a class="btn ghost" href="tel:+923007781422">Call 0300 7781422</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© SS Real Estate &amp; Marketing, Vehari</span>
+    <span>First Draft — prepared by Shah Nawaz</span>
+  </div>
+</footer>
+</body>
+</html>
